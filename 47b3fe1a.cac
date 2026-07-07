@@ -1,0 +1,8 @@
+s: T 0 0 1 sci_ad2cp_file_state enum
+s: T 1 1 1 sci_ad2cp_run_state enum
+s: T 2 2 4 sci_m_present_secs_into_mission sec
+s: T 3 3 8 sci_m_present_time timestamp
+s: T 4 4 1 sci_microrider_isdp_file_state enum
+s: T 5 5 4 sci_water_cond s/m
+s: T 6 6 4 sci_water_pressure bar
+s: T 7 7 4 sci_water_temp degc
