@@ -22,13 +22,15 @@ authoritative place to find any cache a deployment needs.
 
 ## Contents
 
-- **292 `*.cac`** — plain-text cache files, one per CRC, all lowercase names.
-- **8 `*.ccc`** — compressed caches for CRCs that exist *only* in compressed form; kept
+- **415 `*.cac`** — plain-text cache files, one per CRC, all lowercase names.
+- **14 `*.ccc`** — compressed caches for CRCs that exist *only* in compressed form; kept
   as-is (not decompressed). They are:
-  `13ed027b`, `7c0c97a4`, `84c0d3a8`, `91973492`, `9d52b2a0`, `bae75ddd`, `c723a72a`, `f379a167`.
+  `13ed027b`, `3dad53d0`, `410182b4`, `460c026a`, `473fd422`, `7c0c97a4`, `84c0d3a8`,
+  `91973492`, `9d52b2a0`, `a55e568d`, `bae75ddd`, `c723a72a`, `eae6d75c`, `f379a167`.
 - **`Z_collect_caches.py`** — the harvester that (re)builds this directory.
 
-Total: **300 distinct CRCs** gathered from **257 deployments**.
+Total: **429 distinct CRCs**, gathered from **257 deployments** plus additional caches
+pulled from gliderfs2 (`fs2:/data/tpw/cache`).
 
 ## How it is built
 
@@ -73,7 +75,8 @@ The current collection has **no conflicts**.
 ```
 
 The run is idempotent — CRCs already present are left untouched — so it is safe to re-run
-after new deployments land.
+after new deployments land. The harvester only reads the local deployment trees; caches
+pulled from gliderfs2 are already committed here and are simply left in place on re-runs.
 
 ## Decompressing a `.ccc`
 
